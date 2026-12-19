@@ -1,0 +1,46 @@
+period:
+  start: "2022-01-01"        # historical weather forecasts start in 2022
+  end: "2026-11-01"          # exclusive
+timezone: "Europe/Paris"     # calendar features only, storage is UTC
+
+paths:
+  data_dir: data
+  reports_dir: reports
+  models_dir: models
+
+sources:
+  eco2mix:
+    # RTE eCO2mix national data (consolidated & definitive), published on ODRÉ.
+    url: "https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/eco2mix-national-cons-def/exports/csv"
+  weather:
+    # archived forecasts, not observations
+    url: "https://historical-forecast-api.open-meteo.com/v1/forecast"
+    variables: [temperature_2m, cloud_cover, wind_speed_10m, shortwave_radiation]
+    # weight = metro area population (millions)
+    cities:
+      - {name: Paris,      lat: 48.857, lon: 2.352, weight: 12.4}
+      - {name: Lyon,       lat: 45.764, lon: 4.836, weight: 2.3}
+      - {name: Marseille,  lat: 43.296, lon: 5.370, weight: 1.9}
+      - {name: Lille,      lat: 50.629, lon: 3.057, weight: 1.5}
+      - {name: Toulouse,   lat: 43.605, lon: 1.444, weight: 1.5}
+      - {name: Bordeaux,   lat: 44.838, lon: -0.579, weight: 1.4}
+      - {name: Nantes,     lat: 47.218, lon: -1.554, weight: 1.0}
+      - {name: Nice,       lat: 43.710, lon: 7.262, weight: 1.0}
+      - {name: Strasbourg, lat: 48.573, lon: 7.752, weight: 0.8}
+      - {name: Rennes,     lat: 48.117, lon: -1.678, weight: 0.8}
+
+quality:
+  min_hourly_completeness: 0.995
+  consumption_range_mw: [25000, 105000]
+  temperature_range_c: [-25, 45]
+  max_interpolated_gap_hours: 3
+
+model:
+  test_start: "2025-11-01"
+  random_state: 42
+  gbm:
+    learning_rate: 0.05
+    max_iter: 800
+    max_leaf_nodes: 63
+    min_samples_leaf: 40
+    l2_regularization: 1.0

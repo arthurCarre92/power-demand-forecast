@@ -1,0 +1,79 @@
+[
+  {
+    "dataset": "silver.consumption",
+    "check": "unique_timestamps",
+    "passed": true,
+    "severity": "error",
+    "details": "0 duplicates"
+  },
+  {
+    "dataset": "silver.consumption",
+    "check": "regular_hourly_index",
+    "passed": true,
+    "severity": "error",
+    "details": "0 irregular steps"
+  },
+  {
+    "dataset": "silver.consumption",
+    "check": "completeness:consumption_mw",
+    "passed": true,
+    "severity": "error",
+    "details": "100.0000% non-null (min 99.50%)"
+  },
+  {
+    "dataset": "silver.consumption",
+    "check": "range:consumption_mw",
+    "passed": true,
+    "severity": "error",
+    "details": "0 values outside [25000, 105000]"
+  },
+  {
+    "dataset": "silver.consumption",
+    "check": "imputed_share",
+    "passed": true,
+    "severity": "warning",
+    "details": "0.012% imputed rows"
+  },
+  {
+    "dataset": "silver.consumption",
+    "check": "range:rte_forecast_d1_mw",
+    "passed": true,
+    "severity": "warning",
+    "details": "0 values outside [25000, 105000]"
+  },
+  {
+    "dataset": "silver.weather",
+    "check": "unique_timestamps",
+    "passed": true,
+    "severity": "error",
+    "details": "0 duplicates"
+  },
+  {
+    "dataset": "silver.weather",
+    "check": "regular_hourly_index",
+    "passed": true,
+    "severity": "error",
+    "details": "0 irregular steps"
+  },
+  {
+    "dataset": "silver.weather",
+    "check": "completeness:temperature_2m",
+    "passed": true,
+    "severity": "error",
+    "details": "100.0000% non-null (min 99.50%)"
+  },
+  {
+    "dataset": "silver.weather",
+    "check": "range:temperature_2m",
+    "passed": true,
+    "severity": "error",
+    "details": "0 values outside [-25, 45]"
+  },
+  {
+    "dataset": "silver.weather",
+    "check": "range:cloud_cover",
+    "passed": true,
+    "severity": "warning",
+    "details": "0 values outside [0, 100]"
+  }
+]

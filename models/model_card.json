@@ -1,0 +1,101 @@
+{
+  "model": "HistGradientBoostingRegressor",
+  "target": "consumption_mw",
+  "horizon": "day-ahead (D+1, issued at noon D), hourly",
+  "features": [
+    "hour_local",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "is_holiday",
+    "is_bridge_day",
+    "is_christmas_break",
+    "doy_sin",
+    "doy_cos",
+    "temperature_2m",
+    "temp_mean_24h",
+    "temp_mean_72h",
+    "heating_degrees",
+    "cooling_degrees",
+    "cloud_cover",
+    "wind_speed_10m",
+    "shortwave_radiation",
+    "lag_48h",
+    "lag_168h",
+    "mean_24h_lag_48h"
+  ],
+  "hyperparameters": {
+    "learning_rate": 0.05,
+    "max_iter": 800,
+    "max_leaf_nodes": 63,
+    "min_samples_leaf": 40,
+    "l2_regularization": 1.0
+  },
+  "trained_on": {
+    "from_utc": "2022-01-08 00:00:00",
+    "to_utc": "2026-10-31 22:00:00",
+    "rows": 42191
+  },
+  "backtest": [
+    {
+      "model": "gbm",
+      "mae_mw": 1079.9351546678038,
+      "rmse_mw": 1448.6945966177143,
+      "mape_pct": 2.0493105410285666,
+      "bias_mw": -589.4538061587031,
+      "n": 8758
+    },
+    {
+      "model": "ridge",
+      "mae_mw": 1752.229457722692,
+      "rmse_mw": 2237.00243879721,
+      "mape_pct": 3.50570519780177,
+      "bias_mw": -825.0641925105813,
+      "n": 8758
+    },
+    {
+      "model": "rte_official",
+      "mae_mw": 1473.7402945878055,
+      "rmse_mw": 1846.5267548809597,
+      "mape_pct": 2.900132022192143,
+      "bias_mw": -1135.9425667960722,
+      "n": 8758
+    },
+    {
+      "model": "seasonal_naive",
+      "mae_mw": 3498.989409682576,
+      "rmse_mw": 5106.870172948881,
+      "mape_pct": 6.520592552390447,
+      "bias_mw": -6.384876684174469,
+      "n": 8758
+    }
+  ],
+  "permutation_importance_mae_mw": {
+    "lag_168h": 1900.0,
+    "hour_local": 1637.2,
+    "day_of_week": 1294.1,
+    "lag_48h": 818.9,
+    "temp_mean_24h": 383.8,
+    "temperature_2m": 307.1,
+    "temp_mean_72h": 216.0,
+    "doy_sin": 191.0,
+    "month": 100.1,
+    "doy_cos": 99.1,
+    "shortwave_radiation": 46.2,
+    "is_weekend": 26.3,
+    "is_holiday": 26.3,
+    "mean_24h_lag_48h": 24.1,
+    "wind_speed_10m": 16.7,
+    "heating_degrees": 16.2,
+    "cloud_cover": 11.2,
+    "cooling_degrees": 1.0,
+    "is_bridge_day": 0.0,
+    "is_christmas_break": 0.0
+  },
+  "versions": {
+    "power_forecast": "0.1.0",
+    "python": "3.11.9",
+    "scikit_learn": "1.9.1"
+  },
+  "created_at_utc": "2026-12-19T11:53:03+00:00"
+}
